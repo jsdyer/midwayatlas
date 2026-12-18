@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Build a browser tool using Python's standard library; no network required."""
+from datetime import date
 from html import escape
 import json
 from pathlib import Path
@@ -93,7 +94,39 @@ def render_page(page, tool, asset_prefix):
         page = page.replace(placeholder, markup if on_coolcode else "")
     if re.search(r"\{\{[A-Z_]+\}\}", page):
         raise ValueError("Unresolved template placeholder in web/index.html")
-    return add_search_metadata(page, tool)
+    return add_search_metadata(page, tool, category="TravelApplication")
+
+
+def park_directory(page, data):
+    """Validate the reference edition and supply the same links without JS."""
+    reviewed = date.fromisoformat(data["reviewed"])
+    if type(data["compareLimit"]) is not int or data["compareLimit"] < 1 or not data["parks"]:
+        raise ValueError("Provide parks and a positive comparison limit")
+    seen = set()
+    links = []
+    for park in data["parks"]:
+        slug = park["id"]
+        if not SLUG.fullmatch(slug) or slug in seen:
+            raise ValueError(f"Invalid or duplicate park id {slug}")
+        seen.add(slug)
+        if not all(park[k].strip() for k in ("name", "city", "tip")):
+            raise ValueError(f"Incomplete description for {slug}")
+        if park["province"] not in "AB BC MB NB NL NT NS NU ON PE QC SK YT".split():
+            raise ValueError(f"Invalid province for {slug}")
+        if not (41 <= park["lat"] <= 84 and -142 <= park["lon"] <= -52):
+            raise ValueError(f"Check Canadian coordinates for {slug}")
+        if not park["kinds"] or set(park["kinds"]) - {"water", "fair", "indoor", "rides", "closed"}:
+            raise ValueError(f"Invalid park categories for {slug}")
+        source = urlsplit(park["url"])
+        if (source.scheme != "https" or not source.hostname or source.username is not None
+                or any(c.isspace() or c == "\\" for c in park["url"])):
+            raise ValueError(f"Invalid source for {slug}")
+        label = " · Permanently closed" if "closed" in park["kinds"] else ""
+        links.append(f'<li><a href="{escape(park["url"])}" rel="noreferrer">{escape(park["name"])}</a>'
+                     f' · {escape(park["city"])}, {park["province"]}{label}</li>')
+    return (page.replace("{{PARKS}}", json.dumps(data, ensure_ascii=False).replace("<", "\\u003c"))
+            .replace("{{REVIEWED}}", reviewed.strftime("%d %B %Y"))
+            .replace("{{DIRECTORY}}", "\n".join(links)))
 
 
 def build(root=ROOT):
@@ -109,6 +142,7 @@ def build(root=ROOT):
         shutil.copytree(web, stage)
         index = stage / "index.html"
         page = index.read_text(encoding="utf-8")
+        page = park_directory(page, json.loads((stage / "parks.json").read_text(encoding="utf-8")))
         common = read_common_pages(root)
         links = ' · '.join(f'<a href="./{entry["slug"]}/">{escape(entry["title"])}</a>' for entry in common)
         marker = "<!-- common-use-links -->"

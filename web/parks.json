@@ -1,0 +1,385 @@
+{
+  "reviewed": "2026-12-18",
+  "compareLimit": 3,
+  "parks": [
+    {
+      "id": "playland",
+      "name": "Playland",
+      "city": "Vancouver",
+      "province": "BC",
+      "lat": 49.28,
+      "lon": -123.04,
+      "kinds": [
+        "rides"
+      ],
+      "tip": "At the PNE grounds, check whether your date falls during Playland’s own season or the PNE Fair. Look up the ride pass that applies that day.",
+      "url": "https://pne.ca/playland/",
+      "aliases": "Pacific National Exhibition PNE"
+    },
+    {
+      "id": "cultus-adventure",
+      "name": "Cultus Lake Adventure Park",
+      "city": "Cultus Lake",
+      "province": "BC",
+      "lat": 49.07,
+      "lon": -121.98,
+      "kinds": [
+        "rides"
+      ],
+      "tip": "Check the ride list and mini golf terms. If you also want a water day, check admission at the nearby water park separately.",
+      "url": "https://www.cultus.com/cultus-lake-adventure-park/",
+      "aliases": "Chilliwack"
+    },
+    {
+      "id": "cultus-water",
+      "name": "Cultus Lake Waterpark",
+      "city": "Cultus Lake",
+      "province": "BC",
+      "lat": 49.07,
+      "lon": -121.98,
+      "kinds": [
+        "water"
+      ],
+      "tip": "Decide where to park before you leave. Check the water park’s lot information and distinguish it from community or beach parking.",
+      "url": "https://www.cultus.com/cultus-lake-waterpark/",
+      "aliases": "Chilliwack"
+    },
+    {
+      "id": "calaway",
+      "name": "Calaway Park",
+      "city": "West of Calgary",
+      "province": "AB",
+      "lat": 51.09,
+      "lon": -114.35,
+      "kinds": [
+        "rides"
+      ],
+      "tip": "Check the admission bundle for rides, entertainment and parking before budgeting extra for any of those items.",
+      "url": "https://www.calawaypark.com/admission/admission-prices/",
+      "aliases": "Springbank"
+    },
+    {
+      "id": "stampede",
+      "name": "Calgary Stampede",
+      "city": "Calgary",
+      "province": "AB",
+      "lat": 51.04,
+      "lon": -114.05,
+      "kinds": [
+        "rides",
+        "fair"
+      ],
+      "tip": "Set a ride and game budget in addition to gate entry. Compare coupons with a wristband for the number of rides you expect.",
+      "url": "https://www.calgarystampede.com/stampede/attractions/midway",
+      "aliases": ""
+    },
+    {
+      "id": "galaxyland",
+      "name": "Galaxyland",
+      "city": "Edmonton",
+      "province": "AB",
+      "lat": 53.52,
+      "lon": -113.62,
+      "kinds": [
+        "rides",
+        "indoor"
+      ],
+      "tip": "For an indoor ride day at West Edmonton Mall, check which attractions your pass covers. World Waterpark has its own admission options.",
+      "url": "https://www.wem.ca/things-to-do/attractions/galaxyland-powered-by-hasbro/",
+      "aliases": "West Edmonton Mall WEM Hasbro"
+    },
+    {
+      "id": "world-waterpark",
+      "name": "World Waterpark",
+      "city": "Edmonton",
+      "province": "AB",
+      "lat": 53.52,
+      "lon": -113.62,
+      "kinds": [
+        "water",
+        "indoor"
+      ],
+      "tip": "This West Edmonton Mall outing centres on the wave pool and slides. Check session times and locker costs before comparing it with Galaxyland.",
+      "url": "https://www.wem.ca/things-to-do/attractions/world-waterpark/",
+      "aliases": "West Edmonton Mall WEM"
+    },
+    {
+      "id": "kinsmen",
+      "name": "Nutrien Playland at Kinsmen Park",
+      "city": "Saskatoon",
+      "province": "SK",
+      "lat": 52.14,
+      "lon": -106.65,
+      "kinds": [
+        "rides"
+      ],
+      "tip": "The city distinguishes paid rides from the play area. Count individual tickets for the train, carousel and Ferris wheel.",
+      "url": "https://www.saskatoon.ca/parks-recreation-attractions/events-attractions/nutrien-playland-kinsmen-park",
+      "aliases": ""
+    },
+    {
+      "id": "queen-city",
+      "name": "Queen City Ex",
+      "city": "Regina",
+      "province": "SK",
+      "lat": 50.45,
+      "lon": -104.63,
+      "kinds": [
+        "rides",
+        "fair"
+      ],
+      "tip": "Plan around the exhibition dates at REAL District. Check what gate admission includes before adding a midway pass.",
+      "url": "https://www.realdistrict.ca/queen-city-ex/",
+      "aliases": "QCX"
+    },
+    {
+      "id": "tinkertown",
+      "name": "Tinkertown Family Fun Park",
+      "city": "Springfield",
+      "province": "MB",
+      "lat": 49.84,
+      "lon": -96.99,
+      "kinds": [
+        "rides"
+      ],
+      "tip": "Check the park’s opening calendar near Winnipeg. Look for the ride and mini golf inclusions under general admission.",
+      "url": "https://www.tinkertownfunpark.com/park-info",
+      "aliases": "Winnipeg"
+    },
+    {
+      "id": "wonderland",
+      "name": "Canada’s Wonderland",
+      "city": "Vaughan",
+      "province": "ON",
+      "lat": 43.84,
+      "lon": -79.54,
+      "kinds": [
+        "rides",
+        "water"
+      ],
+      "tip": "Planning both coasters and Splash Works? Check the water park calendar separately and leave time to change between them.",
+      "url": "https://www.sixflags.com/canadaswonderland",
+      "aliases": "Toronto Splash Works Six Flags"
+    },
+    {
+      "id": "centreville",
+      "name": "Centreville Amusement Park",
+      "city": "Toronto",
+      "province": "ON",
+      "lat": 43.62,
+      "lon": -79.38,
+      "kinds": [
+        "rides"
+      ],
+      "tip": "Include the return trip to Centre Island in your timing and budget. Compare ride passes with tickets for the riders in your group.",
+      "url": "https://centreisland.ca/tickets/",
+      "aliases": "Toronto Islands"
+    },
+    {
+      "id": "cne",
+      "name": "Canadian National Exhibition",
+      "city": "Toronto",
+      "province": "ON",
+      "lat": 43.63,
+      "lon": -79.42,
+      "kinds": [
+        "rides",
+        "fair"
+      ],
+      "tip": "Check the midway’s own start and finish times. Compare a ride bundle with grounds admission for anyone who plans to skip the rides.",
+      "url": "https://www.theex.com/faq/",
+      "aliases": "CNE The Ex"
+    },
+    {
+      "id": "santas-village",
+      "name": "Santa’s Village",
+      "city": "Bracebridge",
+      "province": "ON",
+      "lat": 45.03,
+      "lon": -79.34,
+      "kinds": [
+        "rides"
+      ],
+      "tip": "Check the programme for your season in Muskoka. Compare ordinary admission with the ticket for a themed date before choosing a day.",
+      "url": "https://www.santasvillage.ca/tickets-passes/santas-village-tickets/",
+      "aliases": "Muskoka"
+    },
+    {
+      "id": "calypso",
+      "name": "Calypso Waterpark",
+      "city": "Limoges",
+      "province": "ON",
+      "lat": 45.31,
+      "lon": -75.22,
+      "kinds": [
+        "water"
+      ],
+      "tip": "For a day east of Ottawa, check the park’s FAQ for weather policies, ticket terms and directions. Include parking in your estimate if applicable.",
+      "url": "https://calypsopark.com/en/plan-visit/faq/",
+      "aliases": "Ottawa"
+    },
+    {
+      "id": "la-ronde",
+      "name": "La Ronde",
+      "city": "Montréal",
+      "province": "QC",
+      "lat": 45.52,
+      "lon": -73.54,
+      "kinds": [
+        "rides"
+      ],
+      "tip": "Start with the operator’s ride filters for kids, family rides and coasters. Check each ride’s entry requirements before picking favourites.",
+      "url": "https://laronde.com/en/attraction/",
+      "aliases": "Ile Sainte Helene"
+    },
+    {
+      "id": "mega-parc",
+      "name": "Méga Parc",
+      "city": "Québec City",
+      "province": "QC",
+      "lat": 46.83,
+      "lon": -71.3,
+      "kinds": [
+        "rides",
+        "indoor"
+      ],
+      "tip": "This indoor park is inside Les Galeries de la Capitale. Check the wristband options for a short stop versus a full day.",
+      "url": "https://www.mega-parc.com/en/",
+      "aliases": "Ville de Québec Galeries de la Capitale"
+    },
+    {
+      "id": "bora",
+      "name": "Bora Parc",
+      "city": "Saint-Gabriel-de-Valcartier",
+      "province": "QC",
+      "lat": 46.93,
+      "lon": -71.48,
+      "kinds": [
+        "water",
+        "indoor"
+      ],
+      "tip": "Look for the indoor water park at Village Vacances Valcartier when booking. Confirm the time slot for your wave pool and slide visit.",
+      "url": "https://www.valcartier.com/en/activities/bora-parc/",
+      "aliases": "Québec City"
+    },
+    {
+      "id": "magic-mountain",
+      "name": "Magic Mountain",
+      "city": "Moncton",
+      "province": "NB",
+      "lat": 46.14,
+      "lon": -64.89,
+      "kinds": [
+        "rides",
+        "water"
+      ],
+      "tip": "Compare SplashZone for water activities and FunZone for rides. Check date availability in each zone before combining them.",
+      "url": "https://magicmountain.ca/",
+      "aliases": "Magnetic Hill SplashZone FunZone"
+    },
+    {
+      "id": "atlantic-splash",
+      "name": "Atlantic Splash Adventure",
+      "city": "Lucasville",
+      "province": "NS",
+      "lat": 44.77,
+      "lon": -63.75,
+      "kinds": [
+        "water",
+        "rides"
+      ],
+      "tip": "Check which slides and rides run on your date near Halifax. Compare full day passes with the activities listed under admission only.",
+      "url": "https://splashadventure.ca/admission/",
+      "aliases": "Halifax Hammonds Plains"
+    },
+    {
+      "id": "halifax-county",
+      "name": "Halifax County Exhibition",
+      "city": "Middle Musquodoboit",
+      "province": "NS",
+      "lat": 45.05,
+      "lon": -63.15,
+      "kinds": [
+        "rides",
+        "fair"
+      ],
+      "tip": "Check the exhibition dates before heading inland. Look for midway ride tickets separately from the family or individual gate pass.",
+      "url": "https://www.halifaxcountyex.com/admission.html",
+      "aliases": ""
+    },
+    {
+      "id": "sandspit",
+      "name": "Sandspit Amusement Park",
+      "city": "Cavendish",
+      "province": "PE",
+      "lat": 46.49,
+      "lon": -63.4,
+      "kinds": [
+        "rides"
+      ],
+      "tip": "For a Cavendish ride day, check the park’s weather policy and whether extras such as karting need separate tickets.",
+      "url": "https://www.maritimefun.com/sandspit/",
+      "aliases": "PEI"
+    },
+    {
+      "id": "shining-waters",
+      "name": "Shining Waters Family Fun Park",
+      "city": "Cavendish",
+      "province": "PE",
+      "lat": 46.49,
+      "lon": -63.39,
+      "kinds": [
+        "water",
+        "rides"
+      ],
+      "tip": "Check the water park and dry attraction schedules for the day you want. Compare the available passes with a separate trip to Sandspit.",
+      "url": "https://www.maritimefun.com/shining-waters/",
+      "aliases": "PEI"
+    },
+    {
+      "id": "splash-n-putt",
+      "name": "Splash-n-Putt",
+      "city": "Near Glovertown",
+      "province": "NL",
+      "lat": 48.65,
+      "lon": -54.02,
+      "kinds": [
+        "water"
+      ],
+      "tip": "Plan this Trans-Canada Highway stop near the western edge of Terra Nova National Park. Check the seasonal opening window before the drive.",
+      "url": "https://splashnputt.com/",
+      "aliases": "Terra Nova Traytown"
+    },
+    {
+      "id": "crystal-palace",
+      "name": "Crystal Palace",
+      "city": "Dieppe",
+      "province": "NB",
+      "lat": 46.1,
+      "lon": -64.76,
+      "kinds": [
+        "rides",
+        "indoor",
+        "closed"
+      ],
+      "tip": "This indoor amusement park in the Moncton area closed in 2014. Read the announcement or search for Magic Mountain to plan a different outing.",
+      "url": "https://globalnews.ca/news/1484928/monctons-crystal-palace-amusement-park-to-close-sept-1/",
+      "aliases": "Moncton Palais"
+    },
+    {
+      "id": "fun-mountain",
+      "name": "Fun Mountain",
+      "city": "Springfield",
+      "province": "MB",
+      "lat": 49.84,
+      "lon": -96.99,
+      "kinds": [
+        "water",
+        "closed"
+      ],
+      "tip": "The former waterslide park outside Winnipeg is permanently closed. Local reporting describes what happened at the old site.",
+      "url": "https://globalnews.ca/news/9821561/fun-mountain-waterslide-park-building-burns-down/",
+      "aliases": "Winnipeg"
+    }
+  ]
+}

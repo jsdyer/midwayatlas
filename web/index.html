@@ -1,40 +1,103 @@
 <!doctype html>
-<html lang="en-CA" data-theme="forest">
+<html lang="en-CA" data-theme="midway">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
   <meta name="description" content="{{DESCRIPTION}}">
-  <title>{{TITLE}} · CoolCode</title>
+  <title>Find Canadian Amusement Parks and Water Parks · CoolCode</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./app.mjs"></script>
   {{VISIT_COUNTER}}
 </head>
 <body data-tool-id="{{TOOL_ID}}">
-  <a class="skip" href="#main">Skip to content</a>
-  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
-  <main id="main">
-    <h1>{{TITLE}}</h1>
-    <p class="intro">{{DESCRIPTION}}</p>
-    {{COMMITMENTS}}
-    <section aria-labelledby="example-title">
-      <h2 id="example-title">Remove duplicate lines</h2>
-      <p>Edit the city names or paste your own list, one item per line. The first copy of each line keeps its place.</p>
-      <p id="status" role="status" aria-live="polite">3 unique lines. 1 duplicate removed.</p>
-      <div class="panels">
-        <div><label for="input">Original lines</label><textarea id="input" rows="5" maxlength="100000" spellcheck="false" placeholder="Paste one item per line">Halifax
-Langley
-Halifax
-Vancouver</textarea></div>
-        <div><label for="output">Cleaned lines</label><textarea id="output" rows="5" readonly spellcheck="false">Halifax
-Langley
-Vancouver</textarea></div>
+  <a class="skip" href="#query">Skip to park search</a>
+  <header class="top"><a href="https://coolcode.ca/">← CoolCode.ca</a>
+    <a href="#plan">Day plan <span id="plan-count">0</span> ↓</a></header>
+  <main>
+    <div class="hero">
+      <div>
+        <h1>{{TITLE}}</h1>
+        <p class="intro">{{DESCRIPTION}}</p>
+        {{COMMITMENTS}}
       </div>
-      <div class="actions"><button id="sample" type="button">Restore example</button><button id="clear" type="button">Clear</button><button id="copy" type="button" hidden>Copy result</button></div>
-      <noscript><p>This tool needs JavaScript to process your text. The source is available above.</p></noscript>
-    </section>
+    </div>
+    <noscript>Use the source directory below for park links. Turn on JavaScript for filters, the map and trip estimates.</noscript>
+    <div class="interactive" hidden>
+      <div class="filters" role="search" aria-label="Find a park">
+        <label>Park or town<input type="search" id="query" placeholder="Try Halifax or Playland" autocomplete="off"></label>
+        <label>Province<select id="province"><option value="">All provinces</option></select></label>
+        <label>Experience<select id="type"><option value="">All types</option></select></label>
+        <button id="reset">Reset filters</button>
+      </div>
+      <div class="results-head">
+        <div id="status" role="status"></div>
+        <a href="#list">Browse the list ↓</a>
+      </div>
+      <div class="explore">
+        <section id="ticket" aria-labelledby="park-name">
+          <div class="ticket-head">
+            <span id="location"></span>
+            <span class="serial" id="serial"></span>
+          </div>
+          <h2 id="park-name" tabindex="-1"></h2>
+          <div id="tags"></div>
+          <p id="hint"></p>
+          <p id="caution">Seasonal schedules and ticket options change. Check the operator for dates, access, ride availability and current prices.</p>
+          <div class="actions">
+            <a class="button" id="operator" target="_blank" rel="noopener noreferrer"></a>
+            <button id="add"></button>
+          </div>
+          <div class="ticket-foot">
+            <a id="permalink">Park link</a>
+            <button class="plain" id="copy">Copy link</button>
+            <a id="compare" href="#plan">See plan ↓</a>
+          </div>
+          <span role="status" id="notice"></span>
+        </section>
+        <section id="map-panel" aria-label="Map of southern Canada">
+          <div id="map"><span class="label">Southern Canada</span><div id="pins"></div></div>
+          <p>Choose a number to see the listings under that pin. Red marks the selected area. Locations are approximate.</p>
+        </section>
+      </div>
+      <section id="list" aria-labelledby="list-heading">
+        <div class="heading"><h2 id="list-heading">Choose a stop</h2><button class="plain" id="ungroup" hidden>Show all matches</button></div>
+        <div id="choices"></div>
+      </section>
+      <section id="plan" aria-labelledby="plan-title">
+        <div class="heading"><h2 id="plan-title">Your day plan</h2><button id="print">Print / save PDF</button></div>
+        <p>Compare up to <span id="limit"></span> outings. Enter your own prices in Canadian dollars, including taxes and fees. Choose separate ticket groups for different rates.</p>
+        <div class="party">
+          <label>Visit date<input autocomplete="off" type="date" id="visit"></label>
+          <label>Group A · visitors<input autocomplete="off" type="text" inputmode="numeric" value="2" id="regular"></label>
+          <label>Group B · visitors<input autocomplete="off" type="text" inputmode="numeric" value="0" id="other"></label>
+        </div>
+        <p id="empty-plan"><a href="#query">Choose a park</a> and select <b>Add to plan</b> to estimate your visit.</p>
+        <div id="budgets"></div>
+        <p id="difference" role="status"></p>
+        <div class="check">
+          <fieldset><legend>Before you go</legend>
+            <label><input autocomplete="off" type="checkbox"> Confirm opening dates and weather policy</label>
+            <label><input autocomplete="off" type="checkbox"> Check ride restrictions and accessibility</label>
+            <label><input autocomplete="off" type="checkbox"> Confirm tickets, arrival time and transport</label>
+          </fieldset>
+          <label>Meeting place, travel or packing notes<textarea autocomplete="off" id="notes" rows="4" placeholder="What time do we leave? Where will we meet?"></textarea></label>
+          <p id="paper" class="paper"></p>
+        </div>
+        <p class="small">Prices are estimates. Each total adds both groups’ tickets and your shared extras. Blank extras count as zero. Group sizes and the visit date apply to every outing. The date is for your notes only.</p>
+      </section>
+      <aside class="puzzle"><b>Something for the drive?</b> <a href="https://coolcode.ca/puzzlepress/#theme=midway&amp;seed=1997">Print a midway word search with Puzzle Press ↗</a></aside>
+    </div>
+    <details>
+      <summary>Sources and park directory · Reviewed {{REVIEWED}}</summary>
+      <p>This is a selected directory. Park, fair and municipal pages describe possible outings. Global News documents closures. A listing doesn’t confirm that a venue is open today. The map uses a southern crop of <a href="https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-1-states-provinces/" rel="noreferrer">Natural Earth</a> provincial boundaries.</p>
+      <ul>{{DIRECTORY}}</ul>
+    </details>
     <!-- common-use-links -->
-    <aside aria-label="Privacy"><strong>Stays on your device.</strong> The browser processes your text in this tab. Reloading clears it.</aside>
+    <p class="privacy">Searches, estimates and notes stay in this tab. Reloading clears the plan. Park links include only a public park ID. Opening an external link takes you to that site.</p>
   </main>
-  <footer>Part of <a href="https://coolcode.ca/">the CoolCode collection</a>. {{ISSUE_LINK}}</footer>
+  <footer><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a> {{ISSUE_LINK}}</footer>
+  <script type="application/json" id="directory">{{PARKS}}</script>
 </body>
 </html>

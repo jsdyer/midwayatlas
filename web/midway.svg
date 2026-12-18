@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="176" viewBox="0 0 480 176">
+  <defs>
+    <g id="star" fill="#ffcd47" stroke="#132e44" stroke-width="2.4" stroke-linejoin="round"><path d="M0-14Q0 0 12 0Q0 0 0 14Q0 0-12 0Q0 0 0-14Z"/></g>
+    <g id="cabin" stroke="#132e44" stroke-width="2.5" fill="#fff8e5" stroke-linejoin="round">
+      <path d="M-10 0H10V10Q10 15 5 15H-5Q-10 15-10 10Z"/>
+      <path fill="#ed4146" d="M-10 7H10V10Q10 15 5 15H-5Q-10 15-10 10Z M-12 0L0-8 12 0Z"/>
+    </g>
+    <path id="rail" d="M10 164C95 164 81 38 145 38S176 164 276 164" fill="none"/>
+  </defs>
+  <g stroke="#132e44" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="#fff8e5" stroke="none" d="M171 55q9-15 25-11c8-38 54-34 58-8q24-4 31 19zM380 99q11-22 24-16c6-35 43-33 46-5q17 0 22 21zM2 86q7-14 17-9c7-23 34-19 34-4q12-2 18 13z"/>
+    <circle cx="332" cy="83" r="65" fill="#ffcf46"/>
+    <path fill="none" d="M332 18V148M267 83H397M286 37L378 129M286 129L378 37"/>
+    <circle cx="332" cy="83" r="53" fill="none"/>
+    <path d="M332 83L293 164M332 83L371 164" stroke-width="8"/>
+    <circle cx="332" cy="83" r="14" fill="#e44246"/>
+    <circle cx="332" cy="83" r="7" fill="#fff8e5"/>
+    <use href="#cabin" x="332" y="18"/><use href="#cabin" x="332" y="148"/>
+    <use href="#cabin" x="267" y="83"/><use href="#cabin" x="397" y="83"/>
+    <use href="#cabin" x="286" y="37"/><use href="#cabin" x="286" y="129"/>
+    <use href="#cabin" x="378" y="37"/><use href="#cabin" x="378" y="129"/>
+    <path d="M68 135V164M92 93V164M116 55V164M140 40V164M164 43V164M188 87V164M212 135V164M92 157L116 106L140 157L164 106L188 157M116 157L140 106L164 157M116 106L140 56L164 106M116 59L140 106L164 59" fill="none"/>
+    <use href="#rail" stroke-width="12"/><use href="#rail" stroke-width="6" stroke="#e44246"/>
+    <g transform="translate(141 31)"><path d="M-14-11H16L13-1H-11Z" fill="#ffcf46"/><circle cx="-8" cy="0" r="3"/><circle cx="9" cy="0" r="3"/></g>
+    <g transform="translate(110 51) rotate(-49)"><path d="M-14-11H16L13-1H-11Z" fill="#ffcf46"/><circle cx="-8" cy="0" r="3"/><circle cx="9" cy="0" r="3"/></g>
+    <g transform="translate(256 112)">
+      <path d="M-32 6H32V52H-32Z" fill="#fff8e5"/>
+      <path d="M-32 10H-20V52H-32ZM20 10H32V52H20ZM-15 52V40Q-4 16 0 13Q6 17 15 40V52Z" fill="#ed4146"/>
+      <path d="M0-44L25-36L0-30Z" fill="#ed4146"/>
+      <path d="M0-44V-24M0-26Q20-6 44 1Q44 18 26 13Q14 21 0 13Q-14 21-26 13Q-44 18-44 1Q-20-6 0-26Z" fill="#fff8e5"/>
+      <path d="M0-26L11 2Q11 10 0 13Q-11 10-11 2ZM0-26Q-20-5-44 1Q-44 17-26 13L-24 3ZM0-26Q20-5 44 1Q44 17 26 13L24 3Z" fill="#ed4146"/>
+    </g>
+    <use href="#star" x="60" y="30"/><use href="#star" x="224" y="74"/><use href="#star" x="415" y="29"/>
+    <path d="M12 164H464" stroke-width="5"/>
+    <path d="M406 164V128L434 116L455 128V164Z" fill="#ffcf46"/>
+    <path d="M419 164V142H440V164Z" fill="#ed4146"/>
+  </g>
+</svg>
